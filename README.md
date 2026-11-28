@@ -12,7 +12,7 @@
       <h3>🦷 Dental Clinic System</h3>
       <p>ระบบเว็บไซต์คลินิกทันตกรรม จองคิวทำฟันออนไลน์ และแสดงข้อมูลบริการ</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
-      <a href="//nursihan2337-blip.github.io/project/dental-clinic.html/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+      <a href="//nursihan2337-blip.github.io/project/dental-clinic.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
       <h3>🍰 Sweet Dreams Bakery</h3>
@@ -43,18 +43,18 @@
       <a href="//nursihan2337-blip.github.io/project/Game/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
-      <h3>📊 Grade Calculator</h3>
-      <p>เว็บแอปพลิเคชันคำนวณตัดเกรดอัตโนมัติจากคะแนนสอบ</p>
+      <h3>📚 Borrow-Return System</h3>
+      <p>ระบบยืม-คืนหนังสือห้องสมุด พร้อมคำนวณวันกำหนดคืนและค่าปรับอัตโนมัติตามประเภทสมาชิก</p>
       <p><b>Tech:</b> HTML, JavaScript</p>
-      <a href="//nursihan2337-blip.github.io/project/score2gradeX.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+      <a href="//nursihan2337-blip.github.io/project/exdate3.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>📅 Date Calculator</h3>
-      <p>เครื่องมือจัดการและคำนวณระยะเวลาวันที่</p>
+      <h3>📊 Grade Calculator</h3>
+      <p>เว็บแอปพลิเคชันบันทึกคะแนนสอบกลางภาค-ปลายภาค และตัดเกรดอัตโนมัติในตาราง</p>
       <p><b>Tech:</b> HTML, JavaScript</p>
-      <a href="//nursihan2337-blip.github.io/project/exdate3.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+      <a href="//nursihan2337-blip.github.io/project/score2gradeX.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
       <h3>📝 Registration Form</h3>
