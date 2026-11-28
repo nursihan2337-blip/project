@@ -12,7 +12,7 @@
       <h3>🦷 Dental Clinic System</h3>
       <p>ระบบเว็บไซต์คลินิกทันตกรรม จองคิวทำฟันออนไลน์ และแสดงข้อมูลบริการ</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
-      <a href="//nursihan2337-blip.github.io/project/dental-clinic/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+      <a href="//nursihan2337-blip.github.io/project/dental-clinic.html/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
       <h3>🍰 Sweet Dreams Bakery</h3>
