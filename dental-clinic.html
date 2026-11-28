@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบจองคิวทำฟัน - Dent Peace Clinic</title>
+    <style>
+        body {
+            background: #f0f8ff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 5px solid #008cba;
+        }
+
+        h1,h2,h3 {
+            color: #008cba;
+            text-align: center;
+        }
+
+        .nav-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-link a {
+            color: #008cba;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th,td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th,button {
+            background: #008cba;
+            color: white;
+        }
+
+        .full,.available {
+            font-weight: bold;
+        }
+
+        .full {
+            color: #ff4d4d;
+        }
+
+        .available {
+            color: #28a745;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+
+        .field-title {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="nav-link">
+            <a href="https://maps.app.goo.gl/EEEcXdrStJxFXXub9" target="_blank">&gt;&gt; Click ดูตั้งอยู่ของคลินิก
+                &lt;&lt;</a>
+        </div>
+
+        <h1>Dent Peace Clinic</h1>
+        <h2>ระบบจองคิวทำฟัน</h2>
+
+        <!-- 1. รูปภาพ -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="https://smevdental.com/wp-content/uploads/2026/08/CoverImageHeaderTechnology-1536x864.jpeg"
+                alt="ภาพคลินิกทันตกรรม" style="border-radius: 8px; max-width: 100%;">
+        </div>
+
+        <h3>ตารางคิวว่าง (สัปดาห์นี้)</h3>
+        <table>
+            <tr>
+                <th>วัน-เวลา</th>
+                <th>ทันตแพทย์</th>
+                <th>สถานะ</th>
+            </tr>
+            <tr>
+                <td>จันทร์ 09:00 - 12:00</td>
+                <td>ทพ.ณัฐพล วงศ์สุวรรณ</td>
+                <td class="full">เต็มแล้ว</td>
+            </tr>
+            <tr>
+                <td>พุธ 09:00 - 12:00</td>
+                <td>ทพญ.พิมพ์ชนก รัตนไพศาล</td>
+                <td class="available">ว่าง</td>
+            </tr>
+            <tr>
+                <td>ศุกร์ 10:00 - 16:00</td>
+                <td>ทพ.กิตติภูมิ เจริญกิจ</td>
+                <td class="available">ว่าง</td>
+            </tr>
+            <tr>
+                <td>เสาร์ 13:00 - 20:00</td>
+                <td>ทพ.ณัฐพล วงศ์สุวรรณ</td>
+                <td class="available">ว่าง</td>
+            </tr>
+        </table>
+
+        <form action="#">
+
+            <div class="form-group">
+                <label class="field-title" for="patient_name">ชื่อ-นามสกุล คนไข้:</label>
+                <input type="text" id="patient_name" name="patient_name" placeholder="ระบุชื่อ-นามสกุลของคุณ" required>
+
+                <label class="field-title" for="phone_number">เบอร์ติดต่อ:</label>
+                <input type="tel" id="phone_number" name="phone_number" placeholder="เช่น 081-234-5678" required>
+
+                <label class="field-title" for="appointment_slot">เลือกวัน-เวลานัดหมาย:</label>
+                <select id="appointment_slot" name="appointment_slot" required>
+                    <option value="">-- กรุณาเลือกคิวที่ว่าง --</option>
+                    <option value="mon_morning" disabled>จันทร์ 09:00 - 12:00 (ทพ.ณัฐพล - เต็มแล้ว)</option>
+                    <option value="wed_morning">พุธ 09:00 - 12:00 (ทพญ.พิมพ์ชนก)</option>
+                    <option value="fri_morning">ศุกร์ 10:00 - 16:00 (ทพ.กิตติภูมิ)</option>
+                    <option value="sat_afternoon">เสาร์ 13:00 - 20:00 (ทพ.ณัฐพล)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="field-title">บริการที่ต้องการทำ:</label>
+                <label><input type="radio" name="service_type" value="checkup" checked> ตรวจสุขภาพฟัน</label><br>
+                <label><input type="radio" name="service_type" value="scaling"> ขูดหินปูน</label><br>
+                <label><input type="radio" name="service_type" value="filling"> อุดฟัน</label><br>
+                <label><input type="radio" name="service_type" value="extraction"> ถอนฟัน</label><br>
+                <label><input type="radio" name="service_type" value="wisdom_tooth"> ผ่าฟันคุด</label>
+            </div>
+
+            <div class="form-group">
+                <label><input type="checkbox" name="notify" value="yes" checked>
+                    ยินยอมให้คลินิกโทรแจ้งเตือนก่อนถึงวันนัด</label>
+            </div>
+
+            <button type="submit">ยืนยันการจองคิวทำฟัน</button>
+        </form>
+    </div>
+
+</body>
+
+</html>
