@@ -15,53 +15,46 @@
       <a href="//nursihan2337-blip.github.io/project/sweet-dreams-bakery/myweb.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
-      <h3>📄 Online Resume</h3>
-      <p>หน้าเว็บเรซูเม่และแนะนำประวัติส่วนตัวออนไลน์</p>
-      <p><b>Tech:</b> HTML, CSS</p>
-      <a href="//nursihan2337-blip.github.io/project/Resume/aboutmeV4.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
       <h3>🧮 Calculator App</h3>
       <p>เว็บแอปพลิเคชันเครื่องคิดเลข รองรับการคำนวณพื้นฐานพร้อมหน้าตาที่ใช้งานง่าย</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
       <a href="//nursihan2337-blip.github.io/project/calculate/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>⚖️ BMI Calculator</h3>
       <p>เว็บแอปพลิเคชันคำนวณค่าดัชนีมวลกาย (BMI) พร้อมแปลผลเกณฑ์สุขภาพ</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
       <a href="//nursihan2337-blip.github.io/project/BMI-Calculator/bmiform.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>🎮 Mini Web Game</h3>
       <p>เกมมินิโปรเจกต์บนเบราว์เซอร์ พัฒนาลูกเล่นและการโต้ตอบด้วย JavaScript</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
       <a href="//nursihan2337-blip.github.io/project/Game/">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>📊 Grade Calculator</h3>
       <p>เว็บแอปพลิเคชันคำนวณตัดเกรดอัตโนมัติจากคะแนนสอบ</p>
       <p><b>Tech:</b> HTML, JavaScript</p>
       <a href="//nursihan2337-blip.github.io/project/score2gradeX.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>📅 Date Calculator</h3>
       <p>เครื่องมือจัดการและคำนวณระยะเวลาวันที่</p>
       <p><b>Tech:</b> HTML, JavaScript</p>
       <a href="//nursihan2337-blip.github.io/project/exdate3.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
-    <td width="50%" valign="top">
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <h3>📝 Registration Form</h3>
       <p>หน้าฟอร์มลงทะเบียนออนไลน์ที่รองรับการแสดงผลทุกหน้าจอ</p>
       <p><b>Tech:</b> HTML, Bootstrap</p>
       <a href="//nursihan2337-blip.github.io/project/bsform.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
-</table>
   </tr>
 </table>
