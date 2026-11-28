@@ -4,7 +4,7 @@
 
 ---
 
-### 🌟 โปรเจกต์หลัก (Featured Projects)
+### 🌟 โปรเจกต์ทั้งหมด (All Projects)
 
 <table>
   <tr>
@@ -36,38 +36,32 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
       <h3>🎮 Mini Web Game</h3>
       <p>เกมมินิโปรเจกต์บนเบราว์เซอร์ พัฒนาลูกเล่นและการโต้ตอบด้วย JavaScript</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
       <a href="https://github.io">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
+    <td width="50%" valign="top">
+      <h3>📊 Grade Calculator</h3>
+      <p>เว็บแอปพลิเคชันคำนวณตัดเกรดอัตโนมัติจากคะแนนสอบ</p>
+      <p><b>Tech:</b> HTML, JavaScript</p>
+      <a href="https://github.io">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+    </td>
   </tr>
-</table>
-
----
-
-### 🛠️ มินิโปรเจกต์และเครื่องมือ (Mini Tools & Forms)
-
-<table>
   <tr>
-    <td width="33%" valign="top">
-      <h4>📊 Grade Calculator</h4>
-      <p>โปรแกรมคำนวณตัดเกรดอัตโนมัติจากคะแนนสอบ</p>
-      <p><code>HTML</code> <code>JS</code></p>
-      <a href="https://github.io">🚀 เปิดใช้งานจริง</a>
-    </td>
-    <td width="33%" valign="top">
-      <h4>📅 Date Calculator</h4>
+    <td width="50%" valign="top">
+      <h3>📅 Date Calculator</h3>
       <p>เครื่องมือจัดการและคำนวณระยะเวลาวันที่</p>
-      <p><code>HTML</code> <code>JS</code></p>
-      <a href="https://github.io">🚀 เปิดใช้งานจริง</a>
+      <p><b>Tech:</b> HTML, JavaScript</p>
+      <a href="https://github.io">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
-    <td width="33%" valign="top">
-      <h4>📝 Registration Form</h4>
+    <td width="50%" valign="top">
+      <h3>📝 Registration Form</h3>
       <p>หน้าฟอร์มลงทะเบียนออนไลน์ที่รองรับการแสดงผลทุกหน้าจอ</p>
-      <p><code>HTML</code> <code>Bootstrap</code></p>
-      <a href="https://github.io">🚀 เปิดใช้งานจริง</a>
+      <p><b>Tech:</b> HTML, Bootstrap</p>
+      <a href="https://github.io">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
+</table>
   </tr>
 </table>
