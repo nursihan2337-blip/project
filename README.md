@@ -40,7 +40,7 @@
       <h3>🎮 Mini Web Game</h3>
       <p>เกมมินิโปรเจกต์บนเบราว์เซอร์ พัฒนาลูกเล่นและการโต้ตอบด้วย JavaScript</p>
       <p><b>Tech:</b> HTML, CSS, JavaScript</p>
-      <a href="//nursihan2337-blip.github.io/project/Game/Game/Candy_Crush_Game.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
+      <a href="//nursihan2337-blip.github.io/project/Game/Candy_Crush_Game.html">🚀 เปิดใช้งานเว็บไซต์ (Live Demo)</a>
     </td>
     <td width="50%" valign="top">
       <h3>📚 Borrow-Return System</h3>
