@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JS BMI</title>
+    <meta charset="utf-8">
+
+    <script>
+        function calBMI() {
+            let fnme = document.getElementById("fname").value;
+            let lnme = document.getElementById("lname").value;
+            if (fnme == "") {
+                alert("Please input your first name");
+                document.getElementById("fname").focus();
+                return;
+            }
+            if (lnme == "") {
+                alert("Please input your last name");
+                document.getElementById("lname").focus();
+                return;
+            }
+            document.getElementById("grt").innerHTML = "Hello, " + fnme + " " + lnme;
+            let w = document.getElementById("wgt").value;
+            let h = document.getElementById("hgt").value;
+
+            if (w == "") {
+                alert("Please fill in your weight in kg.");
+                document.getElementById("wgt").focus();
+                return;
+            }
+            let kg = parseFloat(w);
+            if (kg < 0 || kg > 300) {
+                alert("Incorrent weight จ้า กรอกใหม่");
+                document.getElementById("wgt").focus();
+                return;
+            }
+
+            if (h == "") {
+                alert("Please fill in your height in cm.");
+                document.getElementById("hgt").focus();
+                return;
+            }
+            let cm = parseFloat(h);
+            if (cm < 0 || cm > 300) {
+                alert("Incorrent height จ้า กรอกใหม่");
+                document.getElementById("hgt").focus();
+                return;
+            }
+
+            let hM = cm / 100;
+            let bmi = kg / (hM * hM);
+            document.getElementById("bmi").innerHTML = "<b>BMI = " + bmi.toFixed(2) + "</b>";
+
+            let rst = 'NA';
+            let imgName = 'default.jpg';
+
+            if (bmi >= 25) {
+                rst = 'Overweight';
+                imgName = 'overweight.png';
+            } else if (bmi >= 18.5) {
+                rst = 'Normal';
+                imgName = 'normal.png';
+            } else {
+                rst = 'Underweight';
+                imgName = 'underwight.png';
+            }
+
+            document.getElementById("rst").innerHTML = "Result = " + rst;
+            document.getElementById("img_rs").src = imgName;
+
+            document.getElementById("img_rs").style.display = "inline-block";
+        }
+
+        function checkError() {
+            let w = document.getElementById("wgt").value;
+            let h = document.getElementById("hgt").value;
+            if (w == "") {
+                alert("Please fill in your weight in kg.");
+                document.getElementById("wgt").focus();
+                return;
+            }
+            if (w < 0 || w > 300) {
+                alert("Incorrent weight จ้า กรอกใหม่");
+                document.getElementById("wgt").focus();
+                return;
+            }
+            if (h == "") {
+                alert("Please fill in your height in cm.");
+                document.getElementById("hgt").focus();
+                return;
+            }
+            if (h < 0 || h > 300) {
+                alert("Incorrent height จ้า กรอกใหม่");
+                document.getElementById("hgt").focus();
+                return;
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        /* กล่องแบบฟอร์มหลัก */
+        .frm {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* จัดรูปแบบ Label และ Input */
+        p {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        /* ปุ่มกด */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .card {
+            margin-top: 25px;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #eaf6fc;
+            border: 1px solid #cce7f5;
+            text-align: center;
+        }
+
+        .card p {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        #img_rs {
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+            /* ซ่อนไว้ก่อนจนกว่าจะคำนวณ */
+        }
+
+        /* ส่วนท้าย (Footer) */
+        footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frm">
+        <h1>BMI Calculator</h1>
+        <form>
+            <p>
+                <label for="fname">First name*:</label><br>
+                <input type="text" id="fname" name="fname" placeholder="ระบุชื่อ" required>
+            </p>
+            <p>
+                <label for="lname">Last name*:</label><br>
+                <input type="text" id="lname" name="lname" placeholder="ระบุนามสกุล" required>
+            </p>
+            <p>
+                <label for="wgt">Weight (kg.):</label><br>
+                <input type="number" id="wgt" name="wgt" placeholder="ระบุน้ำหนักเป็น kg" required>
+            </p>
+            <p>
+                <label for="hgt">Height (cm.):</label><br>
+                <input onchange="checkError()" type="number" id="hgt" name="hgt" placeholder="ระบุส่วนสูงเป็น cm"
+                    required>
+            </p>
+            <p><button type="button" onclick="calBMI()">Calculate</button></p>
+        </form>
+
+        <div class="card">
+            <p id="grt">Greeting will be here.</p>
+            <p id="bmi">BMI will be here.</p>
+            <p id="rst">Result: Normal/Overweight/Underweight</p>
+            <img id="img_rs" src="" alt="BMI Result Image" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <footer>Copyright &copy; 2026 by Nursiham</footer>
+</body>
+
+</html>

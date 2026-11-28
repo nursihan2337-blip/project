@@ -1,0 +1,252 @@
+<!-- exdate2.html -->
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <title>Borrow-Return System</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 550px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input[readonly] {
+            background-color: #e9ecef;
+            color: #6c757d;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="button"] {
+            background-color: #3498db;
+            color: white;
+        }
+
+        button[type="button"]:hover {
+            background-color: #2980b9;
+        }
+
+        button[type="reset"] {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #c0392b;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eaf2f8;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+    <script>
+        function cal2show() {
+            let m_type = document.querySelector('input[name="m_type"]:checked').value;
+            let b_date = document.getElementById("borrowDate").value; 
+            if (b_date == "") {
+                alert("Please select Borrow Date."); return;
+            }
+            let r_date = document.getElementById("returnDate").value; 
+            if (r_date == "") {
+                alert("Please select Return Date."); return;
+            }
+            
+            let b_time = new Date(b_date).getTime();
+            let r_time = new Date(r_date).getTime();
+
+            if (r_time < b_time) {
+                alert("Return Date cannot be earlier than Borrow Date."); return;
+            }
+
+            let d_date = new Date(b_date);
+            let allowDays = (m_type === "Staff") ? 30 : 15;
+            d_date.setDate(d_date.getDate() + allowDays);
+            let d_time = d_date.getTime();
+
+            let rs = "";
+            let diff = r_time - d_time;
+            let overdueDays = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+            if (overdueDays <= 0) {
+                rs = "คืนสำเร็จ (ไม่มีค่าปรับ)";
+            } else {
+                let fine = overdueDays * 5;
+                rs = "คืนเกินกำหนด มีค่าปรับเป็นจำนวน " + fine + " บาท (เกิน " + overdueDays + " วัน)";
+            }
+
+            document.getElementById("rs").innerHTML = rs;
+        }
+
+        function updateDueDate() {
+            let b_date = document.getElementById("borrowDate").value;
+            if (b_date == "") return;
+
+            let m_type = document.querySelector('input[name="m_type"]:checked').value;
+            let allowDays = (m_type === "Staff") ? 30 : 15;
+
+            let d_date = new Date(b_date);
+            d_date.setDate(d_date.getDate() + allowDays);
+
+            let yyyy = d_date.getFullYear();
+            let m = d_date.getMonth() + 1;
+            let d = d_date.getDate();
+            let mm = (m < 10) ? "0" + m : m;
+            let dd = (d < 10) ? "0" + d : d;
+
+            document.getElementById("dueDate").value = yyyy + "-" + mm + "-" + dd;
+        }
+
+        function setDefault() {
+            let curdate = new Date();  
+            let yyyy = curdate.getFullYear();
+            let m = curdate.getMonth() + 1; 
+            let d = curdate.getDate(); 
+            let mm = (m < 10) ? "0" + m : m;
+            let dd = (d < 10) ? "0" + d : d;
+            let current_date = yyyy + "-" + mm + "-" + dd; 
+
+            document.getElementById("borrowDate").value = current_date;
+            updateDueDate();
+            document.getElementById("rs").innerHTML = "-";
+        }
+    </script>
+</head>
+
+<body onload="setDefault()">
+    <div class="container">
+        <h1>Borrow-Return System</h1>
+        <div class="subtitle">ระบบยืม-คืนหนังสือและคำนวณค่าปรับอัตโนมัติ</div>
+        
+        <div class="form-group">
+            <label>ระบุประเภทสมาชิก:</label>
+            <div class="radio-group">
+                <label><input type="radio" id="staff" name="m_type" value="Staff" checked onclick="updateDueDate()"> Staff</label>
+                <label><input type="radio" id="student" name="m_type" value="Student" onclick="updateDueDate()"> Student</label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="borrowDate">Borrow Date:</label>
+            <div class="desc">(วันที่ยืม กำหนดเริ่มต้นเป็นวันปัจจุบัน สามารถเลือกใหม่หรือเปลี่ยนแปลงได้)</div>
+            <input type="date" id="borrowDate" name="borrowDate" onchange="updateDueDate()">
+        </div>
+        
+        <div class="form-group">
+            <label for="dueDate">Due Date:</label>
+            <div class="desc">(วันกำหนดคืน คำนวณค่าได้ตามประเภทสมาชิก: นศ 15 วัน, บุคลากร 30 วัน)</div>
+            <input type="date" id="dueDate" name="dueDate" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="returnDate">Return Date:</label>
+            <div class="desc">(ให้ผู้ใช้เลือกวันที่คืนจริง)</div>
+            <input type="date" id="returnDate" name="returnDate">
+        </div>
+        
+        <div class="btn-container">
+            <button type="button" onclick="cal2show()">Submit</button>
+            <button type="reset" onclick="setTimeout(setDefault, 10)">Reset</button>
+        </div>
+
+        <div class="result-box">
+            <b>ผลลัพธ์:</b><br>
+            <span id="rs">-</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright 2026 &copy; by Nursiham wohma <br> 6720310105</p>
+    </footer>
+</body>
+
+</html>

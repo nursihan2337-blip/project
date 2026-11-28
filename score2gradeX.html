@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Score Grade Application</title>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 1px solid #eaedf1;
+        }
+        h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[readonly] {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            transition: background 0.3s;
+        }
+        .btn-add { background-color: #2ecc71; }
+        .btn-add:hover { background-color: #27ae60; }
+        .btn-clear { background-color: #95a5a6; }
+        .btn-clear:hover { background-color: #7f8c8d; }
+        .btn-edit { background-color: #f39c12; padding: 6px 12px; margin-right: 5px;}
+        .btn-edit:hover { background-color: #d35400; }
+        .btn-delete { background-color: #e74c3c; padding: 6px 12px; }
+        .btn-delete:hover { background-color: #c0392b; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+        
+        .stats-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+            line-height: 1.6;
+        }
+
+        /* === CSS สำหรับส่วนกราฟสถิติ === */
+        .chart-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .chart-box {
+            flex: 1;
+            min-width: 300px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eaedf1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .canvas-wrapper {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+    </style>
+    <script>
+        let data = []; 
+        let editIndex = -1;
+        let barChartInstance = null; 
+        let pieChartInstance = null; 
+
+        // สีของแต่ละเกรดอ้างอิงตามภาพ
+        const gradeColors = ['#20c997', '#4285F4', '#f39c12', '#fd7e14', '#dc3545'];
+        const gradeLabels = ['A', 'B', 'C', 'D', 'F'];
+
+        function saveScore() {
+            let stid = document.getElementById("stid").value.trim();
+            let sname = document.getElementById("sname").value.trim();
+            let midStr = document.getElementById("mid").value.trim();
+            let finStr = document.getElementById("fin").value.trim();
+
+            if (!stid || !sname || midStr === "" || finStr === "") {
+                alert("กรุณากรอกข้อมูลให้ครบทุกช่อง!");
+                return;
+            }
+
+            let mid = Number(midStr);
+            let fin = Number(finStr);
+
+            if (mid < 0 || mid > 50 || fin < 0 || fin > 50) {
+                alert("ข้อมูลผิดพลาด: คะแนนต้องอยู่ระหว่าง 0 ถึง 50");
+                return;
+            }
+
+            if (editIndex === -1 && data.some(item => item.stid === stid)) {
+                alert("รหัสนักศึกษานี้มีในระบบแล้ว");
+                return;
+            }
+
+            let tot = mid + fin;
+            let grd = tot >= 80 ? 'A' : tot >= 70 ? 'B' : tot >= 60 ? 'C' : tot >= 50 ? 'D' : 'F';
+
+            let dat = { stid, sname, mid, fin, tot, grd };
+
+            if (editIndex === -1) {
+                data.push(dat);
+            } else {
+                data[editIndex] = dat;
+                editIndex = -1;
+                document.getElementById("btnSave").innerText = "Add Data";
+                document.getElementById("stid").readOnly = false;
+            }
+
+            clearForm();
+            showResult();
+        }
+
+        function clearForm() {
+            document.getElementById("stid").value = "";
+            document.getElementById("sname").value = "";
+            document.getElementById("mid").value = "";
+            document.getElementById("fin").value = "";
+            
+            editIndex = -1;
+            document.getElementById("btnSave").innerText = "Add Data";
+            document.getElementById("stid").readOnly = false;
+        }
+
+        function editScore(index) {
+            let item = data[index];
+            document.getElementById("stid").value = item.stid;
+            document.getElementById("sname").value = item.sname;
+            document.getElementById("mid").value = item.mid;
+            document.getElementById("fin").value = item.fin;
+            
+            document.getElementById("stid").readOnly = true; 
+            editIndex = index;
+            document.getElementById("btnSave").innerText = "Update Data";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteScore(index) {
+            if (confirm("ต้องการลบข้อมูลของ " + data[index].sname + "?")) {
+                data.splice(index, 1);
+                if (editIndex === index) clearForm(); 
+                else if (editIndex > index) editIndex--;
+                showResult();
+            }
+        }
+
+        function showResult() {
+            let rsDiv = document.getElementById("rs");
+            if (data.length === 0) {
+                rsDiv.innerHTML = "<p style='text-align:center; color:#7f8c8d;'>ยังไม่มีข้อมูลในระบบ</p>";
+                updateCharts(); 
+                return;
+            }
+
+            let tbl = "<table><tr><th>NO</th><th>ID</th><th>NAME</th><th>Midterm</th><th>Final</th><th>Total</th><th>Grade</th><th>Manage</th></tr>";
+            let sum = 0, maxScore = -Infinity, minScore = Infinity;
+
+            for (let i = 0; i < data.length; i++) {
+                let t = data[i].tot;
+                sum += t;
+                if (t > maxScore) maxScore = t;
+                if (t < minScore) minScore = t;
+
+                tbl += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${data[i].stid}</td>
+                    <td>${data[i].sname}</td>
+                    <td>${data[i].mid}</td>
+                    <td>${data[i].fin}</td>
+                    <td>${data[i].tot}</td>
+                    <td><strong>${data[i].grd}</strong></td>
+                    <td>
+                        <button class='btn-edit' onclick='editScore(${i})'>Edit</button>
+                        <button class='btn-delete' onclick='deleteScore(${i})'>Del</button>
+                    </td>
+                </tr>`;
+            }
+            tbl += "</table>";
+
+            rsDiv.innerHTML = tbl + `
+                <div class="stats-box">
+                    <strong>📊 สถิติข้อมูลคะแนน:</strong><br>
+                    - จำนวนนักศึกษา: <b>${data.length}</b> คน &nbsp;|&nbsp; 
+                    - เฉลี่ย: <b>${(sum / data.length).toFixed(2)}</b> &nbsp;|&nbsp; 
+                    - สูงสุด: <b>${maxScore}</b> &nbsp;|&nbsp; 
+                    - ต่ำสุด: <b>${minScore}</b>
+                </div>`;
+            
+            updateCharts();
+        }
+
+        function updateCharts() {
+            let gradeCounts = { 'A':0, 'B':0, 'C':0, 'D':0, 'F':0 };
+            data.forEach(d => { gradeCounts[d.grd]++; });
+            let countData = [gradeCounts.A, gradeCounts.B, gradeCounts.C, gradeCounts.D, gradeCounts.F];
+
+            // 1. อัปเดต Bar Chart (แสดงจำนวนเกรด A, B, C, D, F แบบกราฟแท่ง)
+            let ctxBar = document.getElementById('barChart').getContext('2d');
+            if (barChartInstance) barChartInstance.destroy(); 
+            
+            if (data.length > 0) {
+                barChartInstance = new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: gradeLabels,
+                        datasets: [{
+                            data: countData,
+                            backgroundColor: gradeColors,
+                            barPercentage: 0.6
+                        }]
+                    },
+                    options: { 
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: {
+                                display: true,
+                                text: 'Grade Distribution (Bar Chart)',
+                                font: { size: 16, weight: 'bold', family: 'Segoe UI' },
+                                color: '#2c3e50',
+                                padding: { bottom: 20 }
+                            }
+                        },
+                        scales: { 
+                            y: { 
+                                beginAtZero: true,
+                                ticks: { stepSize: 1 } // บังคับให้แกน Y นับทีละ 1 (เพราะเป็นจำนวนคน)
+                            } 
+                        } 
+                    }
+                });
+            }
+
+            // 2. อัปเดต Pie Chart (แสดงจำนวนเกรดแบบกราฟวงกลม)
+            let ctxPie = document.getElementById('pieChart').getContext('2d');
+            if (pieChartInstance) pieChartInstance.destroy();
+            
+            if (data.length > 0) {
+                pieChartInstance = new Chart(ctxPie, {
+                    type: 'pie', // เปลี่ยนจาก doughnut เป็น pie เพื่อให้เป็นวงกลมทึบตามภาพ
+                    data: {
+                        labels: gradeLabels,
+                        datasets: [{
+                            data: countData,
+                            backgroundColor: gradeColors,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { 
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: false, // ใช้กรอบสี่เหลี่ยมตามภาพต้นฉบับ
+                                    boxWidth: 40,
+                                    padding: 20
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Grade Distribution (Pie Chart)',
+                                font: { size: 16, weight: 'bold', family: 'Segoe UI' },
+                                color: '#2c3e50',
+                                padding: { bottom: 20 }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        
+        <!-- กรอบที่ 1: ส่วนกรอกข้อมูล -->
+        <div class="card">
+            <h2>📚 Student Score Form</h2>
+            <form onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="stid">Student ID (รหัสนักศึกษา):</label>
+                    <input type="text" id="stid" name="stid" placeholder="กรอกรหัสนักศึกษา">
+                </div>
+                <div class="form-group">
+                    <label for="sname">Student Name (ชื่อ-นามสกุล):</label>
+                    <input type="text" id="sname" name="sname" placeholder="กรอกชื่อ-นามสกุล">
+                </div>
+                <div class="form-group">
+                    <label for="mid">Midterm Score (คะแนนสอบกลางภาค 0-50):</label>
+                    <input type="number" id="mid" name="mid" placeholder="0-50">
+                </div>
+                <div class="form-group">
+                    <label for="fin">Final Score (คะแนนสอบปลายภาค 0-50):</label>
+                    <input type="number" id="fin" name="fin" placeholder="0-50">
+                </div>
+                <div style="margin-top: 15px;">
+                    <button type="button" id="btnSave" class="btn-add" onclick="saveScore()">Add Data</button>
+                    <button type="button" class="btn-clear" onclick="clearForm()">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- กรอบที่ 2: ส่วนตารางแสดงผล -->
+        <div class="card">
+            <h3>📋 Grade Table</h3>
+            <div id="rs">
+                <p style='text-align:center; color:#7f8c8d;'>ยังไม่มีข้อมูลในระบบ</p>
+            </div>
+        </div>
+
+        <!-- กรอบที่ 3: ส่วนกราฟสถิติ -->
+        <div class="chart-container">
+            <div class="chart-box">
+                <div class="canvas-wrapper">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-box">
+                <div class="canvas-wrapper">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
