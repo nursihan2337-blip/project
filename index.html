@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nursihan | Web Development Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    header p { font-size: 1.05rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
+    .github-btn {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: 0.3s;
+    }
+    .github-btn:hover { background: white; color: #1e40af; }
+    .container {
+      max-width: 1100px;
+      margin: -30px auto 50px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid #e2e8f0;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.12);
+    }
+    .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.25rem; color: #0f172a; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: #64748b; margin-bottom: 16px; }
+    .tags { margin-bottom: 20px; }
+    .tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .demo-btn {
+      display: block;
+      text-align: center;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .demo-btn:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💻 Nursihan's Web Portfolio</h1>
+    <p>รวมผลงานการพัฒนาเว็บไซต์และเว็บแอปพลิเคชันด้วย HTML, CSS และ JavaScript</p>
+    <a href="//://github.com" target="_blank" class="github-btn">ดู GitHub Profile ทั้งหมด</a>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+
+      <div class="card">
+        <div>
+          <div class="icon">🦷</div>
+          <h3>Dental Clinic System</h3>
+          <p>ระบบเว็บไซต์คลินิกทันตกรรม จองคิวทำฟันออนไลน์ และแสดงข้อมูลบริการ</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="dental-clinic.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">🍰</div>
+          <h3>Sweet Dreams Bakery</h3>
+          <p>เว็บไซต์แนะนำร้านเบเกอรี่ แสดงเมนูแนะนำ บรรยากาศร้าน และช่องทางติดต่อ</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        </div>
+        <a href="sweet-dreams-bakery/myweb.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">🧮</div>
+          <h3>Calculator App</h3>
+          <p>เว็บแอปพลิเคชันเครื่องคิดเลข รองรับการคำนวณพื้นฐานพร้อมหน้าตาที่ใช้งานง่าย</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="calculate/calculate.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">⚖️</div>
+          <h3>BMI Calculator</h3>
+          <p>เว็บแอปพลิเคชันคำนวณค่าดัชนีมวลกาย (BMI) พร้อมแปลผลเกณฑ์สุขภาพ</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="BMI-Calculator/bmiform.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">🎮</div>
+          <h3>Mini Web Game</h3>
+          <p>เกมมินิโปรเจกต์บนเบราว์เซอร์ พัฒนาลูกเล่นและการโต้ตอบด้วย JavaScript</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="Game/" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">📊</div>
+          <h3>Grade Calculator</h3>
+          <p>เว็บแอปพลิเคชันคำนวณตัดเกรดอัตโนมัติจากคะแนนสอบ</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="score2gradeX.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">📅</div>
+          <h3>Date Calculator</h3>
+          <p>เครื่องมือจัดการและคำนวณระยะเวลาวันที่</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+        </div>
+        <a href="exdate3.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">📝</div>
+          <h3>Registration Form</h3>
+          <p>หน้าฟอร์มลงทะเบียนออนไลน์ที่รองรับการแสดงผลทุกหน้าจอ</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">Bootstrap</span></div>
+        </div>
+        <a href="bsform.html" target="_blank" class="demo-btn">🚀 เปิดใช้งานเว็บไซต์</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Nursihan | Web Development Portfolio
+  </footer>
+
+</body>
+</html>
